@@ -20,6 +20,8 @@ import {
   Plus,
   Filter,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Activity,
   Search,
   X
@@ -212,6 +214,7 @@ const getDeptEmoji = (dept: string) => {
 
 export default function Home() {
   const [mounted, setMounted] = useState(false);
+  const [currentWeekBaseDate, setCurrentWeekBaseDate] = useState<Date>(new Date());
   const [mskTime, setMskTime] = useState('');
   const [meetings, setMeetings] = useState<Meeting[]>([]);
   const [employees, setEmployees] = useState<Employee[]>([]);
@@ -968,7 +971,7 @@ export default function Home() {
       }
     ];
 
-    const currentWeek = getWeekDates(new Date());
+    const currentWeek = getWeekDates(currentWeekBaseDate);
     const simulatedMeetings: Meeting[] = [];
     let successfulCount = 0;
 
@@ -1259,15 +1262,29 @@ export default function Home() {
     }
   };
 
+  // Week navigation handlers
+  const handlePrevWeek = () => {
+    const prev = new Date(currentWeekBaseDate);
+    prev.setDate(prev.getDate() - 7);
+    setCurrentWeekBaseDate(prev);
+  };
+
+  const handleNextWeek = () => {
+    const next = new Date(currentWeekBaseDate);
+    next.setDate(next.getDate() + 7);
+    setCurrentWeekBaseDate(next);
+  };
+
   // Scroll to today's date block in the timeline
   const scrollToToday = () => {
-    const todayStr = formatDateString(new Date());
-    const todayElement = document.getElementById(`day-timeline-${todayStr}`);
-    if (todayElement) {
-      todayElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    } else {
-      alert("Сегодняшний день не входит в текущую неделю календаря.");
-    }
+    setCurrentWeekBaseDate(new Date());
+    setTimeout(() => {
+      const todayStr = formatDateString(new Date());
+      const todayElement = document.getElementById(`day-timeline-${todayStr}`);
+      if (todayElement) {
+        todayElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 100);
   };
 
   // Filter meetings logic
@@ -1279,7 +1296,7 @@ export default function Home() {
     : meetings;
 
   // Group filtered meetings by day of the current week
-  const weekDates = getWeekDates(new Date());
+  const weekDates = getWeekDates(currentWeekBaseDate);
 
   if (!mounted) {
     return (
@@ -1838,6 +1855,36 @@ export default function Home() {
 
           {/* Weekly Timeline view */}
           <div className="space-y-6">
+            {/* Week Pagination Bar */}
+            <div className="bg-white rounded-2xl border border-[#E5DDF0] p-4 flex items-center justify-between shadow-[0_4px_12px_rgba(142,111,163,0.02)]">
+              <button
+                type="button"
+                onClick={handlePrevWeek}
+                className="p-2 rounded-xl border border-[#E5DDF0] bg-white hover:bg-[#F5E6F0]/40 text-[#8E6FA3] transition-all cursor-pointer active:scale-95 shadow-sm flex items-center justify-center shrink-0"
+                title="Предыдущая неделя"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+
+              <div className="flex flex-col items-center">
+                <span className="text-[10px] uppercase tracking-wider text-[#5D476B] font-semibold">Выбранный период</span>
+                <span className="text-sm font-semibold text-[#2D1B36] mt-0.5 font-display">
+                  {weekDates[0] && weekDates[6]
+                    ? `${weekDates[0].toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })} – ${weekDates[6].toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })}`
+                    : 'Загрузка недели...'}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleNextWeek}
+                className="p-2 rounded-xl border border-[#E5DDF0] bg-white hover:bg-[#F5E6F0]/40 text-[#8E6FA3] transition-all cursor-pointer active:scale-95 shadow-sm flex items-center justify-center shrink-0"
+                title="Следующая неделя"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+
             {weekDates.map((dayDate) => {
               const dayStr = formatDateString(dayDate);
               const { dayMonth, weekday } = formatDateReadable(dayStr);
