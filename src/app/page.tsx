@@ -986,7 +986,8 @@ export default function Home() {
         }
       }
 
-      const randomDay = currentWeek[Math.floor(Math.random() * 7)];
+      // Only simulate meetings on weekdays (Monday to Friday, indices 0 to 4 of currentWeek)
+      const randomDay = currentWeek[Math.floor(Math.random() * 5)];
       const dateStr = formatDateString(randomDay);
 
       const hours = 9 + Math.floor(Math.random() * 9);
@@ -1088,6 +1089,17 @@ export default function Home() {
     if (!meetingDate) {
       setErrorMessage("Выберите дату встречи.");
       return;
+    }
+
+    // Confirmation check for weekend meetings (0 = Sunday, 6 = Saturday)
+    const [y, m, d] = meetingDate.split('-').map(Number);
+    const dateObj = new Date(y, m - 1, d);
+    const dayOfWeek = dateObj.getDay();
+    if (dayOfWeek === 0 || dayOfWeek === 6) {
+      const dayName = dayOfWeek === 6 ? "субботу" : "воскресенье";
+      if (!confirm(`Вы точно хотите создать встречу в ${dayName}? В выходные дни это считается переработкой.`)) {
+        return;
+      }
     }
 
     if (!startTime) {
@@ -1244,6 +1256,17 @@ export default function Home() {
       setMeetings(meetings.filter(m => m.id !== id));
       setSuccessMessage("Встреча успешно отменена.");
       setTimeout(() => setSuccessMessage(null), 4000);
+    }
+  };
+
+  // Scroll to today's date block in the timeline
+  const scrollToToday = () => {
+    const todayStr = formatDateString(new Date());
+    const todayElement = document.getElementById(`day-timeline-${todayStr}`);
+    if (todayElement) {
+      todayElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      alert("Сегодняшний день не входит в текущую неделю календаря.");
     }
   };
 
@@ -1651,17 +1674,29 @@ export default function Home() {
               <span className="font-display font-semibold text-sm text-[#2D1B36]">Фильтры расписания</span>
             </div>
 
-            {/* Custom Nested Filter Dropdown */}
-            <div className="relative w-full md:w-80" ref={filterDropdownRef}>
-              <label className="text-[10px] text-[#5D476B] uppercase tracking-wider font-semibold block mb-1">
-                Расписание сотрудника:
-              </label>
-
+            {/* Custom Nested Filter Dropdown & Scroll to Today Button */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-end gap-3 w-full md:w-auto">
+              {/* Go to Today Button */}
               <button
                 type="button"
-                onClick={() => setIsFilterDropdownOpen(!isFilterDropdownOpen)}
-                className="w-full px-4 py-2.5 bg-[#FAF7FC] hover:bg-[#F5E6F0]/30 rounded-xl border border-[#E5DDF0] text-xs text-[#2D1B36] text-left transition-all flex items-center justify-between cursor-pointer"
+                onClick={scrollToToday}
+                className="px-4 py-2.5 rounded-xl bg-[#F5E6F0] hover:bg-[#E5DDF0]/80 text-[#C44D93] font-semibold text-xs transition-all duration-200 active:scale-95 cursor-pointer shadow-sm flex items-center justify-center gap-1.5 shrink-0"
+                title="Прокрутить к сегодняшнему дню в календаре"
               >
+                <CalendarIcon className="w-3.5 h-3.5" />
+                <span>Сегодня</span>
+              </button>
+
+              <div className="relative w-full md:w-80" ref={filterDropdownRef}>
+                <label className="text-[10px] text-[#5D476B] uppercase tracking-wider font-semibold block mb-1">
+                  Расписание сотрудника:
+                </label>
+
+                <button
+                  type="button"
+                  onClick={() => setIsFilterDropdownOpen(!isFilterDropdownOpen)}
+                  className="w-full px-4 py-2.5 bg-[#FAF7FC] hover:bg-[#F5E6F0]/30 rounded-xl border border-[#E5DDF0] text-xs text-[#2D1B36] text-left transition-all flex items-center justify-between cursor-pointer"
+                >
                 <span className="truncate max-w-[220px]">
                   {selectedEmployeeFilter
                     ? `${selectedEmployeeFilter} (${employees.find(e => e.name.toLowerCase() === selectedEmployeeFilter.toLowerCase())?.role || 'Внешний контакт'})`
@@ -1797,6 +1832,7 @@ export default function Home() {
 
                 </div>
               )}
+              </div>
             </div>
           </div>
 
@@ -1812,6 +1848,7 @@ export default function Home() {
               return (
                 <div
                   key={`day-timeline-${dayStr}`}
+                  id={`day-timeline-${dayStr}`}
                   className={`bg-white rounded-3xl border transition-all duration-300 overflow-hidden ${isToday
                       ? 'border-[#8E6FA3] ring-1 ring-[#8E6FA3]/20 shadow-[0_12px_28px_rgba(142,111,163,0.06)]'
                       : 'border-[#E5DDF0] shadow-[0_6px_18px_rgba(142,111,163,0.02)] hover:border-[#C44D93]/50'
