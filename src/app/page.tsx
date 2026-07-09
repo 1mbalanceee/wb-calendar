@@ -1871,9 +1871,9 @@ export default function Home() {
                               </div>
 
                               {/* Initiator & All Participants Avatars */}
-                              <div className="mt-4 pt-3 border-t border-[#E5DDF0]/40 flex items-end justify-between gap-3">
-                                <div className="flex items-center gap-3">
-                                  <div className="flex -space-x-2">
+                              <div className="mt-4 pt-3 border-t border-[#E5DDF0]/40 flex items-center justify-between gap-2 min-w-0">
+                                <div className="flex items-center gap-2 min-w-0">
+                                  <div className="flex -space-x-2 shrink-0">
                                     {/* Initiator Avatar */}
                                     <div 
                                       className={`w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-xs font-bold shadow-sm shrink-0 ${initObj.avatarColor}`}
@@ -1903,7 +1903,7 @@ export default function Home() {
                                       </div>
                                     )}
                                   </div>
-                                  <div className="text-[11px] text-[#5D476B] leading-tight min-w-0 max-w-[160px] md:max-w-[200px]">
+                                  <div className="text-[11px] text-[#5D476B] leading-tight min-w-0 truncate">
                                     <span className="font-semibold text-[#2D1B36]">{initObj.name}</span>
                                     <span className="mx-1 text-[#5D476B]/70">➔</span>
                                     <span className="font-semibold text-[#2D1B36] truncate block md:inline" title={(meet.participants || []).join(', ')}>
@@ -1914,8 +1914,8 @@ export default function Home() {
                                   </div>
                                 </div>
 
-                                <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white border border-[#E5DDF0] text-[11px] font-medium text-[#2D1B36] shadow-sm tabular-nums shrink-0">
-                                  <Clock className="w-3 h-3 text-[#C44D93]" />
+                                <div className="inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-white border border-[#E5DDF0] text-[11px] font-medium text-[#2D1B36] shadow-sm tabular-nums shrink-0">
+                                  <Clock className="w-3.5 h-3.5 text-[#C44D93]" />
                                   <span>{meet.startTime} – {formattedEndTime}</span>
                                   <span className="text-[9px] text-[#5D476B] font-normal ml-0.5">MSK</span>
                                 </div>
