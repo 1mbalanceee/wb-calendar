@@ -1278,12 +1278,23 @@ export default function Home() {
   return (
     <div className="flex-1 w-full max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
       {/* Header */}
-      <header className="relative mb-10 pb-6 border-b border-[#E5DDF0] text-center md:text-left flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-        <div>
-          <h1 className="text-4xl md:text-5xl font-display font-light tracking-tight text-[#2D1B36]">
-            Ателье <span className="font-semibold italic text-[#8E6FA3]">Встреч</span>
-          </h1>
-          <p className="mt-2 text-sm md:text-base text-[#5D476B] max-w-xl font-light">
+      <header className="relative mb-10 pb-8 border-b border-[#E5DDF0] text-center md:text-left flex flex-col md:flex-row md:items-start md:justify-between gap-6">
+        <div className="flex flex-col items-center md:items-start gap-4">
+          {/* Fashion Clothing Tag Styling */}
+          <div className="inline-flex flex-col items-center md:items-start bg-white border border-dashed border-[#8E6FA3]/50 px-6 py-4 rounded-sm rotate-[-1deg] shadow-[2px_6px_20px_rgba(142,111,163,0.06)] relative border-spacing-1 shrink-0 select-none">
+            {/* Thread holes */}
+            <div className="absolute top-2 left-2 w-1.5 h-1.5 bg-[#FAF7FC] rounded-full border border-[#E5DDF0]"></div>
+            <div className="absolute top-2 right-2 w-1.5 h-1.5 bg-[#FAF7FC] rounded-full border border-[#E5DDF0]"></div>
+            <div className="absolute bottom-2 left-2 w-1.5 h-1.5 bg-[#FAF7FC] rounded-full border border-[#E5DDF0]"></div>
+            <div className="absolute bottom-2 right-2 w-1.5 h-1.5 bg-[#FAF7FC] rounded-full border border-[#E5DDF0]"></div>
+            
+            <span className="text-[9px] tracking-widest text-[#C44D93] uppercase font-semibold font-mono">ATELIER DE RENCONTRES • EST. 2026</span>
+            <h1 className="text-3xl md:text-4xl font-display font-light text-[#2D1B36] tracking-tight mt-1">
+              Ателье <span className="font-semibold italic text-[#8E6FA3]">Встреч</span>
+            </h1>
+          </div>
+          
+          <p className="mt-1 text-sm md:text-base text-[#5D476B] max-w-xl font-light">
             Календарь нашей fashion-команды. Меньше канцеляризма, больше классных коллекций и встреч вовремя.
           </p>
         </div>
