@@ -1,24 +1,24 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  Sparkles, 
-  Clock, 
-  User, 
-  Users, 
-  Calendar as CalendarIcon, 
-  AlertCircle, 
-  CheckCircle2, 
-  Trash2, 
-  RotateCcw, 
-  TrendingUp, 
-  Scissors, 
-  Camera, 
-  MapPin, 
-  Truck, 
-  Tag, 
-  Plus, 
-  Filter, 
+import {
+  Sparkles,
+  Clock,
+  User,
+  Users,
+  Calendar as CalendarIcon,
+  AlertCircle,
+  CheckCircle2,
+  Trash2,
+  RotateCcw,
+  TrendingUp,
+  Scissors,
+  Camera,
+  MapPin,
+  Truck,
+  Tag,
+  Plus,
+  Filter,
   ChevronDown,
   Activity,
   Search,
@@ -130,7 +130,7 @@ const getWeekDates = (baseDate: Date) => {
   const distanceToMonday = currentDay === 0 ? -6 : 1 - currentDay;
   const monday = new Date(baseDate);
   monday.setDate(baseDate.getDate() + distanceToMonday);
-  
+
   const dates = [];
   for (let i = 0; i < 7; i++) {
     const d = new Date(monday);
@@ -154,7 +154,7 @@ const formatDateReadable = (dateStr: string) => {
   const d = new Date(year, month - 1, day);
   const formatter = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', weekday: 'long' });
   const parts = formatter.formatToParts(d);
-  
+
   let dayNum = '';
   let monthName = '';
   let weekdayName = '';
@@ -215,17 +215,17 @@ export default function Home() {
   const [mskTime, setMskTime] = useState('');
   const [meetings, setMeetings] = useState<Meeting[]>([]);
   const [employees, setEmployees] = useState<Employee[]>([]);
-  
+
   // Custom smart filter state
   const [selectedEmployeeFilter, setSelectedEmployeeFilter] = useState('');
   const [isFilterDropdownOpen, setIsFilterDropdownOpen] = useState(false);
   const [filterSearchQuery, setFilterSearchQuery] = useState('');
   const [hoveredDept, setHoveredDept] = useState<string | null>("Руководство");
-  
+
   // AI input states
   const [aiInput, setAiInput] = useState('');
   const [aiFeedback, setAiFeedback] = useState<{ type: 'success' | 'error', text: string } | null>(null);
-  
+
   // Manual booking form states
   const [initiator, setInitiator] = useState('');
   const [participants, setParticipants] = useState<string[]>([]);
@@ -235,20 +235,20 @@ export default function Home() {
   const [duration, setDuration] = useState('30');
   const [description, setDescription] = useState('');
   const [category, setCategory] = useState<Meeting['category']>("Другое");
-  
+
   // Notification states
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
-  
+
   // Highlights trigger for parsed inputs
   const [highlightPulse, setHighlightPulse] = useState(false);
-  
+
   // Custom Autocomplete suggestions state
   const [initSuggestions, setInitSuggestions] = useState<Employee[]>([]);
   const [partSuggestions, setPartSuggestions] = useState<Employee[]>([]);
   const [showInitDropdown, setShowInitDropdown] = useState(false);
   const [showPartDropdown, setShowPartDropdown] = useState(false);
-  
+
   // References
   const initInputRef = useRef<HTMLInputElement>(null);
   const partInputRef = useRef<HTMLInputElement>(null);
@@ -259,7 +259,7 @@ export default function Home() {
   // Initialize and load data
   useEffect(() => {
     setMounted(true);
-    
+
     // Live MSK Clock
     const updateMSKTime = () => {
       const timeStr = new Date().toLocaleTimeString('ru-RU', {
@@ -270,10 +270,10 @@ export default function Home() {
       });
       setMskTime(timeStr);
     };
-    
+
     updateMSKTime();
     const interval = setInterval(updateMSKTime, 1000);
-    
+
     // Load employees
     const savedEmployees = localStorage.getItem('atelier-employees');
     let currentEmployees = INITIAL_EMPLOYEES;
@@ -301,11 +301,11 @@ export default function Home() {
     // Load meetings
     const saved = localStorage.getItem('atelier-meetings');
     const weekDates = getWeekDates(new Date());
-    
+
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
     setMeetingDate(formatDateString(tomorrow));
-    
+
     if (saved) {
       try {
         const loaded: any[] = JSON.parse(saved);
@@ -323,7 +323,7 @@ export default function Home() {
     } else {
       setMeetings(generateSeedData(weekDates));
     }
-    
+
     return () => clearInterval(interval);
   }, []);
 
@@ -421,7 +421,7 @@ export default function Home() {
   const getAvatar = (name: string) => {
     const matched = employees.find(e => e.name.toLowerCase() === name.trim().toLowerCase());
     if (matched) return matched;
-    
+
     // Dynamic avatar mapping
     const hash = name.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
     const styles = [
@@ -438,7 +438,7 @@ export default function Home() {
   const getOrRegisterEmployee = (name: string, currentList: Employee[]): { employee: Employee, list: Employee[], isNew: boolean } => {
     const trimmed = name.trim();
     if (!trimmed) return { employee: INITIAL_EMPLOYEES[0], list: currentList, isNew: false };
-    
+
     const found = currentList.find(e => e.name.toLowerCase() === trimmed.toLowerCase());
     if (found) return { employee: found, list: currentList, isNew: false };
 
@@ -470,7 +470,7 @@ export default function Home() {
       setInitSuggestions([]);
       return;
     }
-    const filtered = employees.filter(emp => 
+    const filtered = employees.filter(emp =>
       emp.name.toLowerCase().includes(val.toLowerCase())
     );
     setInitSuggestions(filtered);
@@ -483,8 +483,8 @@ export default function Home() {
       setPartSuggestions([]);
       return;
     }
-    const filtered = employees.filter(emp => 
-      emp.name.toLowerCase().includes(val.toLowerCase()) && 
+    const filtered = employees.filter(emp =>
+      emp.name.toLowerCase().includes(val.toLowerCase()) &&
       !participants.some(p => p.toLowerCase() === emp.name.toLowerCase()) &&
       emp.name.toLowerCase() !== initiator.toLowerCase()
     );
@@ -495,9 +495,9 @@ export default function Home() {
   const addParticipant = (name: string) => {
     const trimmed = name.trim();
     if (!trimmed) return;
-    
+
     const capitalizedName = trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
-    
+
     if (capitalizedName.toLowerCase() === initiator.toLowerCase()) {
       setErrorMessage("Инициатор встречи не может быть в списке участников.");
       return;
@@ -540,7 +540,7 @@ export default function Home() {
   // Advanced Meeting Topic Parser Utility
   const extractMeetingTopic = (text: string, finalInitiator: string, finalParticipants: string[], parsedCategory: Meeting['category']): string => {
     let cleanText = text;
-    
+
     // Remove duration patterns
     const durationRegexes = [
       /на?\s*полтора\s*часа/gi,
@@ -551,7 +551,7 @@ export default function Home() {
       /на?\s*\d+\s*(минут|минуты|минуту|мин|часа|часов|час|ч)/gi
     ];
     durationRegexes.forEach(rx => { cleanText = cleanText.replace(rx, ' '); });
-    
+
     // Remove date patterns
     const dateRegexes = [
       /сегодня/gi,
@@ -564,7 +564,7 @@ export default function Home() {
       /\d{1,2}\.\d{1,2}(?:\.\d{2,4})?/g
     ];
     dateRegexes.forEach(rx => { cleanText = cleanText.replace(rx, ' '); });
-    
+
     // Remove time patterns
     const timeRegexes = [
       /\d{1,2}[:.]\d{2}/g,
@@ -572,7 +572,7 @@ export default function Home() {
       /в\s*\d{1,2}/g
     ];
     timeRegexes.forEach(rx => { cleanText = cleanText.replace(rx, ' '); });
-    
+
     // Remove names
     const names = [finalInitiator, ...finalParticipants].filter(Boolean);
     names.forEach(name => {
@@ -594,11 +594,11 @@ export default function Home() {
       finalTopic = finalTopic.charAt(0).toUpperCase() + finalTopic.slice(1);
     } else {
       const action = parsedCategory === "Производство" ? "пошив и лекала" :
-                     parsedCategory === "Маркетинг" ? "продвижение и продажи" :
-                     parsedCategory === "Фотосессии" ? "съемка нового дропа" :
-                     parsedCategory === "Закупки" ? "выбор тканей и фурнитуры" :
-                     parsedCategory === "Логистика" ? "поставки и логистика" :
-                     parsedCategory === "SMM" ? "план контента и постов" : "текущие дела";
+        parsedCategory === "Маркетинг" ? "продвижение и продажи" :
+          parsedCategory === "Фотосессии" ? "съемка нового дропа" :
+            parsedCategory === "Закупки" ? "выбор тканей и фурнитуры" :
+              parsedCategory === "Логистика" ? "поставки и логистика" :
+                parsedCategory === "SMM" ? "план контента и постов" : "текущие дела";
       finalTopic = `Обсуждение: ${action}`;
     }
     return finalTopic;
@@ -610,13 +610,13 @@ export default function Home() {
       setAiFeedback({ type: 'error', text: 'Пожалуйста, введите текст встречи.' });
       return;
     }
-    
+
     setAiFeedback(null);
     setErrorMessage(null);
-    
+
     const text = aiInput;
     const normalized = text.toLowerCase().trim();
-    
+
     // Mapping of employees common forms to nominative
     const nameMapping: { [key: string]: string } = {
       "паша": "Павел", "павел": "Павел", "павлом": "Павел", "павлу": "Павел", "пашей": "Павел",
@@ -681,7 +681,7 @@ export default function Home() {
     const normalizeRussianName = (name: string): string => {
       const lower = name.toLowerCase();
       if (nameMapping[lower]) return nameMapping[lower];
-      
+
       if (lower.endsWith("вой") || lower.endsWith("ной") || lower.endsWith("мой") || lower.endsWith("той") || lower.endsWith("сой")) {
         return name.slice(0, -2) + "а";
       }
@@ -723,7 +723,7 @@ export default function Home() {
     // Date extraction
     const now = new Date();
     let parsedDate = new Date(now);
-    
+
     if (normalized.includes("сегодня")) {
       parsedDate = new Date(now);
     } else if (normalized.includes("завтра")) {
@@ -744,7 +744,7 @@ export default function Home() {
         "суббот": 6, "сб": 6,
         "воскрес": 0, "вс": 0
       };
-      
+
       let foundDay = false;
       for (const key of Object.keys(daysMap)) {
         if (normalized.includes(key)) {
@@ -761,7 +761,7 @@ export default function Home() {
           break;
         }
       }
-      
+
       if (!foundDay) {
         const dotMatch = normalized.match(/(\d{1,2})\.(\d{1,2})(?:\.(\d{2,4}))?/);
         if (dotMatch) {
@@ -877,8 +877,8 @@ export default function Home() {
     const isToday = formatDateString(parsedDate) === formatDateString(new Date());
     const dateLabel = isToday ? "сегодня" : `${formattedDateObj.dayMonth} (${formattedDateObj.weekday.toLowerCase()})`;
 
-    const peopleList = finalParticipants.length > 0 
-      ? `созванивается с ${finalParticipants.join(', ')}` 
+    const peopleList = finalParticipants.length > 0
+      ? `созванивается с ${finalParticipants.join(', ')}`
       : 'созывает встречу';
 
     setAiFeedback({
@@ -971,7 +971,7 @@ export default function Home() {
     const currentWeek = getWeekDates(new Date());
     const simulatedMeetings: Meeting[] = [];
     let successfulCount = 0;
-    
+
     for (let attempts = 0; attempts < 60 && successfulCount < 3; attempts++) {
       const idx1 = Math.floor(Math.random() * employees.length);
       const emp1 = employees[idx1].name;
@@ -985,46 +985,46 @@ export default function Home() {
           selectedParts.push(name);
         }
       }
-      
+
       const randomDay = currentWeek[Math.floor(Math.random() * 7)];
       const dateStr = formatDateString(randomDay);
-      
+
       const hours = 9 + Math.floor(Math.random() * 9);
       const minutes = Math.random() > 0.5 ? "00" : "30";
       const timeStr = `${String(hours).padStart(2, '0')}:${minutes}`;
-      
+
       const durations = [30, 45, 60, 90];
       const durationVal = durations[Math.floor(Math.random() * durations.length)];
-      
+
       const tempGroup = tasksTemplates[Math.floor(Math.random() * tasksTemplates.length)];
       const descriptionVal = tempGroup.tasks[Math.floor(Math.random() * tempGroup.tasks.length)];
-      
+
       const startMin = timeToMinutes(timeStr);
       const endMin = startMin + durationVal;
-      
+
       let conflict = false;
       const allMeetings = [...meetings, ...simulatedMeetings];
-      
+
       const allSimulatedPeople = [emp1, ...selectedParts];
-      
+
       for (const meet of allMeetings) {
         if (meet.date !== dateStr) continue;
-        
+
         const meetStart = timeToMinutes(meet.startTime);
         const meetEnd = meetStart + meet.duration;
         const timeOverlap = (startMin < meetEnd) && (endMin > meetStart);
-        
+
         if (timeOverlap) {
           const meetPeople = [meet.initiator, ...(meet.participants || [])].map(p => p.toLowerCase());
           const hasOverlapPerson = allSimulatedPeople.some(p => meetPeople.includes(p.toLowerCase()));
-          
+
           if (hasOverlapPerson) {
             conflict = true;
             break;
           }
         }
       }
-      
+
       if (!conflict) {
         simulatedMeetings.push({
           id: `sim-meet-${Date.now()}-${successfulCount}`,
@@ -1039,23 +1039,23 @@ export default function Home() {
         successfulCount++;
       }
     }
-    
+
     if (successfulCount > 0) {
       const updatedMeetings = [...meetings, ...simulatedMeetings].sort((a, b) => {
         if (a.date !== b.date) return a.date.localeCompare(b.date);
         return timeToMinutes(a.startTime) - timeToMinutes(b.startTime);
       });
       setMeetings(updatedMeetings);
-      
+
       setSuccessMessage(`Симуляция активности: создано встреч: ${successfulCount}.`);
-      
+
       confetti({
         particleCount: 100,
         spread: 80,
         origin: { y: 0.85 },
         colors: ['#8E6FA3', '#C44D93', '#FAF7FC']
       });
-      
+
       setTimeout(() => setSuccessMessage(null), 5000);
     } else {
       setErrorMessage("Не удалось найти свободный слот для симуляции встреч.");
@@ -1105,7 +1105,7 @@ export default function Home() {
     const newEnd = newStart + parsedDuration;
 
     const allBookingPeople = [initName, ...participants].map(p => p.toLowerCase());
-    
+
     let conflictFound = false;
     let conflictDetails = "";
 
@@ -1124,7 +1124,7 @@ export default function Home() {
           conflictFound = true;
           const formattedMeetStart = meet.startTime;
           const formattedMeetEnd = minutesToTime(meetStart + meet.duration);
-          
+
           const busyNames = busyPeople.map(p => {
             if (p === initName.toLowerCase()) return initName;
             return participants.find(part => part.toLowerCase() === p) || p;
@@ -1185,7 +1185,7 @@ export default function Home() {
     });
 
     setMeetings(updatedMeetings);
-    
+
     // Clear form
     setInitiator('');
     setParticipants([]);
@@ -1201,7 +1201,7 @@ export default function Home() {
     }
 
     setSuccessMessage(`Встреча успешно забронирована: ${finalInitiatorName} и ${registeredParticipants.join(', ')} в ${newMeeting.startTime}.${contactToast}`);
-    
+
     confetti({
       particleCount: 120,
       spread: 80,
@@ -1221,14 +1221,14 @@ export default function Home() {
       const seedData = generateSeedData(weekDates);
       setMeetings(seedData);
       setEmployees(INITIAL_EMPLOYEES);
-      
+
       localStorage.setItem('atelier-meetings', JSON.stringify(seedData));
       localStorage.setItem('atelier-employees', JSON.stringify(INITIAL_EMPLOYEES));
-      
+
       setErrorMessage(null);
       setSuccessMessage("Календарь и список сотрудников сброшены к базовым настройкам.");
       setTimeout(() => setSuccessMessage(null), 5000);
-      
+
       confetti({
         particleCount: 80,
         spread: 60,
@@ -1249,15 +1249,15 @@ export default function Home() {
 
   // Filter meetings logic
   const filteredMeetings = selectedEmployeeFilter
-    ? meetings.filter(m => 
-        m.initiator.toLowerCase() === selectedEmployeeFilter.toLowerCase() || 
-        (m.participants || []).some(p => p.toLowerCase() === selectedEmployeeFilter.toLowerCase())
-      )
+    ? meetings.filter(m =>
+      m.initiator.toLowerCase() === selectedEmployeeFilter.toLowerCase() ||
+      (m.participants || []).some(p => p.toLowerCase() === selectedEmployeeFilter.toLowerCase())
+    )
     : meetings;
 
   // Group filtered meetings by day of the current week
   const weekDates = getWeekDates(new Date());
-  
+
   if (!mounted) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#FAF7FC]">
@@ -1287,21 +1287,21 @@ export default function Home() {
             <div className="absolute top-2 right-2 w-1.5 h-1.5 bg-[#FAF7FC] rounded-full border border-[#E5DDF0]"></div>
             <div className="absolute bottom-2 left-2 w-1.5 h-1.5 bg-[#FAF7FC] rounded-full border border-[#E5DDF0]"></div>
             <div className="absolute bottom-2 right-2 w-1.5 h-1.5 bg-[#FAF7FC] rounded-full border border-[#E5DDF0]"></div>
-            
+
             <span className="text-[9px] tracking-widest text-[#C44D93] uppercase font-semibold font-mono">ATELIER DE RENCONTRES • EST. 2026</span>
             <h1 className="text-3xl md:text-4xl font-display font-light text-[#2D1B36] tracking-tight mt-1">
               Ателье <span className="font-semibold italic text-[#8E6FA3]">Встреч</span>
             </h1>
           </div>
-          
+
           <p className="mt-1 text-sm md:text-base text-[#5D476B] max-w-xl font-light">
-            Календарь нашей fashion-команды. Меньше канцеляризма, больше классных коллекций и встреч вовремя.
+            Меньше формальностей, больше классных идей!
           </p>
         </div>
-        
+
         {/* Buttons & Live MSK Clock Widget */}
         <div className="flex flex-wrap items-center justify-center md:justify-end gap-4 self-center md:self-end">
-          
+
           {/* Activity Simulation Button */}
           <button
             onClick={handleSimulateActivity}
@@ -1327,23 +1327,23 @@ export default function Home() {
 
       {/* Main Grid Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
+
         {/* TOP ZONE: Smart AI Panel & Booking Form */}
         <div className="lg:col-span-4 space-y-6">
-          
+
           {/* AI Magic Panel */}
           <div className="bg-white rounded-3xl border border-[#E5DDF0] p-6 shadow-[0_8px_24px_rgba(142,111,163,0.04)] relative overflow-hidden">
             <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-[#F5E6F0] to-transparent rounded-full opacity-60 -z-1"></div>
-            
+
             <div className="flex items-center gap-2 mb-3">
               <Sparkles className="w-5 h-5 text-[#8E6FA3]" />
               <h2 className="text-lg font-display font-semibold text-[#2D1B36]">Магия ИИ</h2>
             </div>
-            
+
             <p className="text-xs text-[#5D476B] mb-4 leading-relaxed">
               Напишите о встрече простым языком (поддерживает склонения имен, несколько человек и гостей).
             </p>
-            
+
             <div className="space-y-3">
               <textarea
                 value={aiInput}
@@ -1351,7 +1351,7 @@ export default function Home() {
                 placeholder="Пример: Марина созывается с Аней, Димой и Сашей завтра в 15:30 на 45 минут по поводу лукбуков"
                 className="w-full h-24 px-4 py-3 text-sm bg-[#FAF7FC] rounded-xl border border-[#E5DDF0] text-[#2D1B36] placeholder-[#5D476B]/50 focus:outline-none focus:ring-2 focus:ring-[#8E6FA3]/20 focus:border-[#8E6FA3] transition-all duration-200 resize-none leading-relaxed"
               />
-              
+
               <button
                 type="button"
                 onClick={handleAIMagic}
@@ -1363,27 +1363,25 @@ export default function Home() {
             </div>
 
             {aiFeedback && (
-              <div className={`mt-4 p-3 rounded-xl border text-xs leading-relaxed transition-all duration-200 animate-fadeIn ${
-                aiFeedback.type === 'success' 
-                  ? 'bg-emerald-50 text-emerald-800 border-emerald-100' 
+              <div className={`mt-4 p-3 rounded-xl border text-xs leading-relaxed transition-all duration-200 animate-fadeIn ${aiFeedback.type === 'success'
+                  ? 'bg-emerald-50 text-emerald-800 border-emerald-100'
                   : 'bg-red-50 text-red-800 border-red-100'
-              }`}>
+                }`}>
                 {aiFeedback.text}
               </div>
             )}
           </div>
 
           {/* Manual Booking Form */}
-          <div className={`bg-white rounded-3xl border border-[#E5DDF0] p-6 shadow-[0_8px_24px_rgba(142,111,163,0.04)] transition-all duration-300 ${
-            highlightPulse ? 'ring-4 ring-[#8E6FA3]/30 border-[#8E6FA3] scale-[1.01]' : ''
-          }`}>
+          <div className={`bg-white rounded-3xl border border-[#E5DDF0] p-6 shadow-[0_8px_24px_rgba(142,111,163,0.04)] transition-all duration-300 ${highlightPulse ? 'ring-4 ring-[#8E6FA3]/30 border-[#8E6FA3] scale-[1.01]' : ''
+            }`}>
             <h2 className="text-lg font-display font-semibold text-[#2D1B36] mb-5 pb-3 border-b border-[#E5DDF0]/60 flex items-center justify-between">
               <span>Забронировать встречу</span>
               <span className="text-[10px] font-normal text-[#5D476B]/70 uppercase">Вручную или через ИИ</span>
             </h2>
 
             <form onSubmit={handleBookingSubmit} className="space-y-4">
-              
+
               {/* Initiator Input with Custom Autocomplete */}
               <div className="relative">
                 <label className="block text-xs font-semibold text-[#5D476B] uppercase tracking-wider mb-1.5 flex items-center gap-1">
@@ -1400,10 +1398,10 @@ export default function Home() {
                   className="w-full px-4 py-2.5 bg-[#FAF7FC] rounded-xl border border-[#E5DDF0] text-sm text-[#2D1B36] placeholder-[#5D476B]/40 focus:outline-none focus:ring-2 focus:ring-[#8E6FA3]/10 focus:border-[#8E6FA3] transition-all"
                   autoComplete="off"
                 />
-                
+
                 {/* Suggestions Dropdown */}
                 {showInitDropdown && initSuggestions.length > 0 && (
-                  <div 
+                  <div
                     ref={initDropdownRef}
                     className="absolute top-full left-0 z-30 w-full mt-1 bg-white rounded-xl border border-[#E5DDF0] shadow-lg max-h-48 overflow-y-auto"
                   >
@@ -1440,13 +1438,13 @@ export default function Home() {
                     {participants.map((p) => {
                       const empObj = getAvatar(p);
                       return (
-                        <span 
-                          key={`tag-${p}`} 
+                        <span
+                          key={`tag-${p}`}
                           className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#F5E6F0] border border-[#C44D93]/40 text-xs font-semibold text-[#C44D93] transition-all"
                         >
                           <span className="truncate max-w-[80px]">{p}</span>
-                          <button 
-                            type="button" 
+                          <button
+                            type="button"
                             onClick={() => removeParticipant(p)}
                             className="text-[#C44D93] hover:text-[#76588A] p-0.5 rounded-full hover:bg-[#C44D93]/10 transition-colors"
                           >
@@ -1480,10 +1478,10 @@ export default function Home() {
                     </button>
                   )}
                 </div>
-                
+
                 {/* Suggestions Dropdown */}
                 {showPartDropdown && partSuggestions.length > 0 && (
-                  <div 
+                  <div
                     ref={partDropdownRef}
                     className="absolute top-full left-0 z-30 w-full mt-1 bg-white rounded-xl border border-[#E5DDF0] shadow-lg max-h-48 overflow-y-auto"
                   >
@@ -1584,11 +1582,10 @@ export default function Home() {
                       key={`cat-btn-${catName}`}
                       type="button"
                       onClick={() => setCategory(catName)}
-                      className={`py-1.5 px-2.5 rounded-lg border text-left text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
-                        category === catName
+                      className={`py-1.5 px-2.5 rounded-lg border text-left text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${category === catName
                           ? `${getCategoryBadgeColor(catName)} border-[#8E6FA3] ring-1 ring-[#8E6FA3]/40 font-semibold`
                           : 'bg-white border-[#E5DDF0] text-[#5D476B] hover:bg-[#FAF7FC]'
-                      }`}
+                        }`}
                     >
                       {getCategoryIcon(catName)}
                       <span className="truncate">{catName}</span>
@@ -1620,12 +1617,12 @@ export default function Home() {
               Вернуть базовые настройки
             </button>
           </div>
-          
+
         </div>
 
         {/* RIGHT ZONE: Interactive Schedule & Live Filters */}
         <div className="lg:col-span-8 space-y-6">
-          
+
           {/* Dynamic Notifications Panel */}
           {errorMessage && (
             <div className="bg-rose-50 border border-rose-200 text-rose-800 p-4 rounded-2xl flex items-start gap-3 shadow-sm">
@@ -1653,21 +1650,21 @@ export default function Home() {
               <Filter className="w-4 h-4 text-[#8E6FA3]" />
               <span className="font-display font-semibold text-sm text-[#2D1B36]">Фильтры расписания</span>
             </div>
-            
+
             {/* Custom Nested Filter Dropdown */}
             <div className="relative w-full md:w-80" ref={filterDropdownRef}>
               <label className="text-[10px] text-[#5D476B] uppercase tracking-wider font-semibold block mb-1">
                 Расписание сотрудника:
               </label>
-              
+
               <button
                 type="button"
                 onClick={() => setIsFilterDropdownOpen(!isFilterDropdownOpen)}
                 className="w-full px-4 py-2.5 bg-[#FAF7FC] hover:bg-[#F5E6F0]/30 rounded-xl border border-[#E5DDF0] text-xs text-[#2D1B36] text-left transition-all flex items-center justify-between cursor-pointer"
               >
                 <span className="truncate max-w-[220px]">
-                  {selectedEmployeeFilter 
-                    ? `${selectedEmployeeFilter} (${employees.find(e => e.name.toLowerCase() === selectedEmployeeFilter.toLowerCase())?.role || 'Внешний контакт'})` 
+                  {selectedEmployeeFilter
+                    ? `${selectedEmployeeFilter} (${employees.find(e => e.name.toLowerCase() === selectedEmployeeFilter.toLowerCase())?.role || 'Внешний контакт'})`
                     : `Все сотрудники и гости (${employees.length})`}
                 </span>
                 <ChevronDown className={`w-4 h-4 text-[#5D476B] transition-transform duration-200 ${isFilterDropdownOpen ? 'rotate-180' : ''}`} />
@@ -1676,7 +1673,7 @@ export default function Home() {
               {/* Nested Dropdown Panel */}
               {isFilterDropdownOpen && (
                 <div className="absolute right-0 z-40 mt-2 w-full md:w-[480px] bg-white rounded-2xl border border-[#E5DDF0] shadow-xl overflow-hidden flex flex-col animate-fadeIn">
-                  
+
                   {/* Search Bar at Top */}
                   <div className="p-3 border-b border-[#E5DDF0]/60 flex items-center gap-2 bg-[#FAF7FC]">
                     <Search className="w-3.5 h-3.5 text-[#5D476B]" />
@@ -1693,7 +1690,7 @@ export default function Home() {
                   {filterSearchQuery.trim() !== '' ? (
                     // Search Mode: show flat scrollable list
                     <div className="max-h-64 overflow-y-auto p-2">
-                      {employees.filter(e => 
+                      {employees.filter(e =>
                         e.name.toLowerCase().includes(filterSearchQuery.toLowerCase()) ||
                         e.role.toLowerCase().includes(filterSearchQuery.toLowerCase()) ||
                         e.department.toLowerCase().includes(filterSearchQuery.toLowerCase())
@@ -1716,18 +1713,18 @@ export default function Home() {
                           </div>
                         </button>
                       ))}
-                      {employees.filter(e => 
+                      {employees.filter(e =>
                         e.name.toLowerCase().includes(filterSearchQuery.toLowerCase()) ||
                         e.role.toLowerCase().includes(filterSearchQuery.toLowerCase()) ||
                         e.department.toLowerCase().includes(filterSearchQuery.toLowerCase())
                       ).length === 0 && (
-                        <div className="text-center py-6 text-xs text-[#5D476B]">Никого не нашли по данному запросу</div>
-                      )}
+                          <div className="text-center py-6 text-xs text-[#5D476B]">Никого не нашли по данному запросу</div>
+                        )}
                     </div>
                   ) : (
                     // Nested Mode: Left column (departments), Right column (employees)
                     <div className="flex divide-x divide-[#E5DDF0]/60 h-64">
-                      
+
                       {/* Left: Department List */}
                       <div className="w-1/2 overflow-y-auto bg-[#FAF7FC]/40 py-2">
                         <button
@@ -1737,26 +1734,24 @@ export default function Home() {
                             setSelectedEmployeeFilter('');
                             setIsFilterDropdownOpen(false);
                           }}
-                          className={`w-full px-4 py-2 text-left text-xs font-semibold border-l-2 transition-all cursor-pointer ${
-                            selectedEmployeeFilter === '' && hoveredDept === null
+                          className={`w-full px-4 py-2 text-left text-xs font-semibold border-l-2 transition-all cursor-pointer ${selectedEmployeeFilter === '' && hoveredDept === null
                               ? 'border-[#8E6FA3] bg-white text-[#8E6FA3]'
                               : 'border-transparent text-[#5D476B] hover:bg-[#F5E6F0]/40'
-                          }`}
+                            }`}
                         >
                           Все сотрудники
                         </button>
-                        
+
                         {uniqueDepts.map(dept => (
                           <button
                             key={`dept-btn-${dept}`}
                             type="button"
                             onMouseEnter={() => setHoveredDept(dept)}
                             onClick={() => setHoveredDept(dept)}
-                            className={`w-full px-4 py-2 text-left text-xs font-medium border-l-2 transition-all flex items-center justify-between cursor-pointer ${
-                              hoveredDept === dept
+                            className={`w-full px-4 py-2 text-left text-xs font-medium border-l-2 transition-all flex items-center justify-between cursor-pointer ${hoveredDept === dept
                                 ? 'border-[#8E6FA3] bg-white text-[#8E6FA3] font-semibold'
                                 : 'border-transparent text-[#5D476B] hover:bg-[#F5E6F0]/45'
-                            }`}
+                              }`}
                           >
                             <span>{getDeptEmoji(dept)} {dept}</span>
                             <span className="text-[10px] text-[#C44D93]">({employees.filter(e => e.department === dept).length})</span>
@@ -1810,23 +1805,21 @@ export default function Home() {
             {weekDates.map((dayDate) => {
               const dayStr = formatDateString(dayDate);
               const { dayMonth, weekday } = formatDateReadable(dayStr);
-              
+
               const dayMeetings = filteredMeetings.filter(m => m.date === dayStr);
               const isToday = dayStr === formatDateString(new Date());
 
               return (
-                <div 
-                  key={`day-timeline-${dayStr}`} 
-                  className={`bg-white rounded-3xl border transition-all duration-300 overflow-hidden ${
-                    isToday 
-                      ? 'border-[#8E6FA3] ring-1 ring-[#8E6FA3]/20 shadow-[0_12px_28px_rgba(142,111,163,0.06)]' 
+                <div
+                  key={`day-timeline-${dayStr}`}
+                  className={`bg-white rounded-3xl border transition-all duration-300 overflow-hidden ${isToday
+                      ? 'border-[#8E6FA3] ring-1 ring-[#8E6FA3]/20 shadow-[0_12px_28px_rgba(142,111,163,0.06)]'
                       : 'border-[#E5DDF0] shadow-[0_6px_18px_rgba(142,111,163,0.02)] hover:border-[#C44D93]/50'
-                  }`}
+                    }`}
                 >
                   {/* Day Header Banner */}
-                  <div className={`px-6 py-4 flex items-center justify-between border-b border-[#E5DDF0]/60 ${
-                    isToday ? 'bg-gradient-to-r from-[#F5E6F0]/60 to-white' : 'bg-stone-50/50'
-                  }`}>
+                  <div className={`px-6 py-4 flex items-center justify-between border-b border-[#E5DDF0]/60 ${isToday ? 'bg-gradient-to-r from-[#F5E6F0]/60 to-white' : 'bg-stone-50/50'
+                    }`}>
                     <div className="flex items-center gap-3">
                       <span className={`text-2xl font-semibold tracking-tight ${isToday ? 'text-[#8E6FA3]' : 'text-[#2D1B36]'}`}>
                         {dayMonth}
@@ -1856,8 +1849,8 @@ export default function Home() {
                           const formattedEndTime = minutesToTime(meetEndMin);
 
                           return (
-                            <div 
-                              key={meet.id} 
+                            <div
+                              key={meet.id}
                               className="group relative bg-[#FAF7FC] hover:bg-white rounded-2xl border border-[#E5DDF0]/70 hover:border-[#C44D93] p-5 transition-all duration-300 shadow-[0_2px_8px_rgba(142,111,163,0.01)] hover:shadow-[0_8px_20px_rgba(142,111,163,0.05)] flex flex-col justify-between"
                             >
                               <div>
@@ -1866,7 +1859,7 @@ export default function Home() {
                                     {getCategoryIcon(meet.category)}
                                     {meet.category}
                                   </span>
-                                  
+
                                   <button
                                     onClick={() => handleDeleteMeeting(meet.id, meet.description)}
                                     className="p-1 text-stone-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-all duration-200 cursor-pointer"
@@ -1886,7 +1879,7 @@ export default function Home() {
                                 <div className="flex items-center gap-2 min-w-0">
                                   <div className="flex -space-x-2 shrink-0">
                                     {/* Initiator Avatar */}
-                                    <div 
+                                    <div
                                       className={`w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-xs font-bold shadow-sm shrink-0 ${initObj.avatarColor}`}
                                       title={`${initObj.name} (Инициатор - ${initObj.role})`}
                                     >
@@ -1896,7 +1889,7 @@ export default function Home() {
                                     {(meet.participants || []).slice(0, 3).map((p) => {
                                       const pObj = getAvatar(p);
                                       return (
-                                        <div 
+                                        <div
                                           key={`meet-${meet.id}-avatar-${p}`}
                                           className={`w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-xs font-bold shadow-sm shrink-0 ${pObj.avatarColor}`}
                                           title={`${pObj.name} (${pObj.role})`}
@@ -1906,7 +1899,7 @@ export default function Home() {
                                       );
                                     })}
                                     {(meet.participants || []).length > 3 && (
-                                      <div 
+                                      <div
                                         className="w-8 h-8 rounded-full border-2 border-white bg-stone-200 text-stone-750 flex items-center justify-center text-[10px] font-bold shadow-sm shrink-0"
                                         title={`Еще ${(meet.participants || []).length - 3} участников`}
                                       >
@@ -1918,8 +1911,8 @@ export default function Home() {
                                     <span className="font-semibold text-[#2D1B36]">{initObj.name}</span>
                                     <span className="mx-1 text-[#5D476B]/70">➔</span>
                                     <span className="font-semibold text-[#2D1B36] truncate block md:inline" title={(meet.participants || []).join(', ')}>
-                                      {(meet.participants || []).length === 1 
-                                        ? (meet.participants || [])[0] 
+                                      {(meet.participants || []).length === 1
+                                        ? (meet.participants || [])[0]
                                         : `${(meet.participants || []).length} участников`}
                                     </span>
                                   </div>
@@ -1940,13 +1933,13 @@ export default function Home() {
                       <div className="flex flex-col items-center justify-center py-10 px-4 text-center border-2 border-dashed border-[#E5DDF0] rounded-2xl bg-[#FAF7FC]/40">
                         <span className="text-3xl mb-2">🧵</span>
                         <h4 className="font-display font-medium text-[#2D1B36] text-sm">
-                          {selectedEmployeeFilter 
-                            ? `У ${selectedEmployeeFilter} нет встреч на этот день` 
+                          {selectedEmployeeFilter
+                            ? `У ${selectedEmployeeFilter} нет встреч на этот день`
                             : 'Свободный от встреч день'}
                         </h4>
                         <p className="text-xs text-[#5D476B] mt-1 max-w-xs leading-relaxed">
-                          {selectedEmployeeFilter 
-                            ? 'Сотрудник полностью свободен для глубокой сфокусированной работы.' 
+                          {selectedEmployeeFilter
+                            ? 'Сотрудник полностью свободен для глубокой сфокусированной работы.'
                             : 'Время творить, проектировать новые коллекции или отдыхать.'}
                         </p>
                       </div>
